@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esports Hub Database</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">ESP<span>DB</span></div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-target="overview">Overview</button>
+        <button class="nav-btn" data-target="stats">Stats</button>
+      </div>
+      <div class="search-area">
+        <input type="text" placeholder="Search..." />
+      </div>
+    </header>
+
+    <main>
+      <section class="center-content">
+        
+        <div id="overview" class="page-content active">
+          
+          <div class="panel">
+            <div class="panel-title">Ongoing Events</div>
+            <div id="ongoing-events-list">
+              <div class="match-card">
+                <div>
+                  <strong>VCT 24: Masters Santiago</strong><br />
+                  <span class="text-muted" style="font-size: 12px">Mar 1 - Mar 25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 20px">
+            <div class="panel-title">Past Events</div>
+            <div id="past-events-list">
+              <div class="match-card">
+                <div>
+                  <strong>VCT 24: Kickoff EMEA</strong><br />
+                  <span class="text-muted" style="font-size: 12px">Feb 20 - Mar 2</span>
+                </div>
+              </div>
+              <div class="match-card">
+                <div>
+                  <strong>VCT 24: Kickoff Americas</strong><br />
+                  <span class="text-muted" style="font-size: 12px">Feb 16 - Mar 3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top: 20px">
+            <div class="panel-title">Past Matches</div>
+            <div id="past-matches-list"></div>
+          </div>
+
+        </div>
+
+        <div id="stats" class="page-content">
+          <div class="filter-container">
+            <div class="filter-item" style="margin-bottom: 10px;">
+              <label>Event Series</label>
+              <select>
+                <option>All</option>
+              </select>
+            </div>
+            <div class="filter-grid">
+              <div class="filter-item">
+                <label>Region</label>
+                <select>
+                  <option>All</option>
+                </select>
+              </div>
+              <div class="filter-item">
+                <label>Timespan</label>
+                <select>
+                  <option>Past 60 days</option>
+                </select>
+              </div>
+            </div>
+            <button class="apply-btn">Apply filter</button>
+          </div>
+
+          <div class="stats-table-wrapper">
+            <table class="stats-table">
+              <thead>
+                <tr>
+                  <th style="text-align: left">PLAYER</th>
+                  <th>AGENTS</th>
+                  <th>RND</th>
+                  <th>R 2.0</th>
+                  <th>ACS</th>
+                  <th>K:D</th>
+                  <th>ADR</th>
+                  <th>KPR</th>
+                  <th>HS%</th>
+                  <th>KMAX</th>
+                </tr>
+              </thead>
+              <tbody id="stats-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+      <div id="stats" class="page-content">
+            </div>
+
+        <div id="search-results" class="page-content">
+          <div class="panel">
+            <div class="panel-title">Search Results for: <span id="search-query-display" style="color: var(--text-main);">...</span></div>
+            <div id="search-results-list"></div>
+          </div>
+        </div>
+        </section>
+    </main>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
